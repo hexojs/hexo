@@ -385,7 +385,7 @@ describe('generate - future posts', () => {
 
   it('reprocesses future posts after publish date passes', async () => {
     const clock = useFakeTimers({
-      now: new Date('2098-12-31T18:30:00.000Z'),
+      now: new Date(2098, 11, 31, 18, 30, 0),
       toFake: ['Date']
     });
     const baseDir = join(__dirname, 'generate_future_test');
@@ -399,7 +399,7 @@ describe('generate - future posts', () => {
         writeFile(join(hexo.source_dir, '_posts', 'scheduled.html'), [
           '---',
           'title: scheduled',
-          'date: 2098-12-31T18:31:00.000Z',
+          'date: 2098-12-31 18:31:00',
           'categories:',
           '  - web',
           'tags:',
@@ -414,7 +414,7 @@ describe('generate - future posts', () => {
       hexo.locals.toObject().posts.toArray().should.have.lengthOf(0);
       await hexo.database.save();
 
-      clock.setSystemTime(new Date('2098-12-31T18:32:00.000Z'));
+      clock.setSystemTime(new Date(2098, 11, 31, 18, 32, 0));
       hexo = new Hexo(baseDir, {silent: true});
       generate = generateConsole.bind(hexo);
       await hexo.init();
