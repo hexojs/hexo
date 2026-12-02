@@ -66,7 +66,8 @@ export = (ctx: Hexo) => {
 
       const ids = ReadOnlyPostTag.find({post_id: this._id}).map(item => item.tag_id);
 
-      return Tag.find({_id: {$in: ids}});
+      // Keep the order the tags were set in
+      return new Tag.Query([...new Set(ids)].map(id => Tag.findById(id)).filter(Boolean));
     });
   });
 
