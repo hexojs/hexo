@@ -281,6 +281,22 @@ describe('Post', () => {
     }).finally(() => Post.removeById(id));
   });
 
+  it('categories - virtual - keep the order they were set in', async () => {
+    // 'order-z' already exists, so the Category model holds it before the others
+    await Category.insert({name: 'order-z'});
+    const post = await Post.insert({
+      source: 'foo.md',
+      slug: 'foo'
+    });
+
+    await post.setCategories([['order-x', 'order-y'], 'order-z']);
+
+    Post.findById(post._id).categories.map(cat => cat.name).should.eql(['order-x', 'order-y', 'order-z']);
+
+    await Post.removeById(post._id);
+    await Category.remove({name: {$in: ['order-x', 'order-y', 'order-z']}});
+  });
+
   it('setCategories() - old categories should be removed', () => {
     let id;
 
