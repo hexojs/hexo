@@ -127,7 +127,8 @@ export = (ctx: Hexo) => {
 
     const ids = ReadOnlyPostCategory.find({post_id: this._id}).map(item => item.category_id);
 
-    return Category.find({_id: {$in: ids}});
+    // Keep the order the categories were set in, listing a shared parent only once
+    return new Category.Query([...new Set(ids)].map(id => Category.findById(id)).filter(Boolean));
   });
 
   Post.method('setCategories', function(cats: (string | string[])[]) {
