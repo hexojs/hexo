@@ -5,7 +5,7 @@ import Hexo from '../../../lib/hexo';
 import defaults from '../../../lib/hexo/default_config';
 import assets from '../../../lib/plugins/processor/asset';
 import chai from 'chai';
-import { magenta } from 'picocolors';
+import stripAnsi from 'strip-ansi';
 const should = chai.should();
 
 const dateFormat = 'YYYY-MM-DD HH:mm:ss';
@@ -271,7 +271,7 @@ describe('asset', () => {
     page.layout.should.eql('page');
 
     logSpy.called.should.be.true;
-    logSpy.args[0][0].should.contains(`Trying to "create" ${magenta('hello.njk')}, but the file already exists!`);
+    stripAnsi(logSpy.args[0][0]).should.contains('Trying to "create" hello.njk, but the file already exists!');
     await Promise.all([
       page.remove(),
       unlink(file.source)
