@@ -131,8 +131,9 @@ function openGraphHelper(this: LocalsType, options: Options = {}) {
     result += og('og:description', description, false);
   }
 
-  if (language) {
-    result += og('og:locale', localeToTerritory(language), false);
+  const locale = language && localeToTerritory(language);
+  if (locale) {
+    result += og('og:locale', locale, false);
   }
 
   images = images
