@@ -42,6 +42,14 @@ describe('js', () => {
     assertResult(js('//hexo.io/script.js'), '//hexo.io/script.js');
   });
 
+  it('a query string', () => {
+    assertResult(js('script.js?v=123'), '/script.js?v=123');
+    assertResult(js('script?v=123'), '/script.js?v=123');
+    assertResult(js('https://hexo.io/script.js?v=123'), 'https://hexo.io/script.js?v=123');
+    assertResult(js({src: 'script.js?v=123'}), {src: '/script.js?v=123'});
+    assertResult(js({src: 'script?v=123'}), {src: '/script.js?v=123'});
+  });
+
   it('an array', () => {
     assertResult(js(['//hexo.io/script.js']), '//hexo.io/script.js');
 

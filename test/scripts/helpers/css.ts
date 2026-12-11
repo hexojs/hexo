@@ -38,6 +38,13 @@ describe('css', () => {
     assertResult(css('//hexo.io/style.css'), '//hexo.io/style.css');
   });
 
+  it('a query string', () => {
+    assertResult(css('style.css?v=123'), '/style.css?v=123');
+    assertResult(css('style?v=123'), '/style.css?v=123');
+    assertResult(css({href: 'style.css?v=123'}), {href: '/style.css?v=123'});
+    assertResult(css({href: 'style?v=123'}), {href: '/style.css?v=123'});
+  });
+
   it('an array', () => {
     assertResult(css(['//hexo.io/style.css']), '//hexo.io/style.css');
 
