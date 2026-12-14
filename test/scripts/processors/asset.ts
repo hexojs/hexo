@@ -69,6 +69,36 @@ describe('asset', () => {
     hexo.config.skip_render = ['fff/**'];
     pattern.match('fff/foo.json').should.have.property('renderable', false);
     hexo.config.skip_render = [];
+
+    // Custom code_dir
+    hexo.config.code_dir = 'snippets';
+    should.not.exist(pattern.match('snippets/foo.json'));
+    should.exist(pattern.match('foo.json'));
+
+    // Normalized code_dir
+    for (const codeDir of [
+      'downloads/code/',
+      './downloads/code',
+      './downloads/code/',
+      '././downloads/code',
+      'downloads//code',
+      'downloads/./code',
+      'downloads/code/.',
+      'downloads\\code'
+    ]) {
+      hexo.config.code_dir = codeDir;
+      should.not.exist(pattern.match('downloads/code/foo.json'));
+      should.exist(pattern.match('foo.json'));
+    }
+
+    for (const codeDir of ['.', './', './/', '././']) {
+      hexo.config.code_dir = codeDir;
+      should.not.exist(pattern.match('foo.json'));
+    }
+
+    // Preserve directory boundary
+    hexo.config.code_dir = 'downloads/code';
+    should.exist(pattern.match('downloads/codex/foo.json'));
   });
 
   it('asset - type: create', async () => {
