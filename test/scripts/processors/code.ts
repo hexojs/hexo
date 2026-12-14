@@ -69,6 +69,33 @@ describe('code', () => {
     pattern.match(`${codeDir}/users.json`).should.eql(false);
   });
 
+  it('pattern - normalized code_dir', () => {
+    for (const dir of [
+      'downloads/code/',
+      './downloads/code',
+      './downloads/code/',
+      '././downloads/code',
+      'downloads//code',
+      'downloads/./code',
+      'downloads/code/.',
+      'downloads\\code'
+    ]) {
+      hexo.config.code_dir = dir;
+      pattern.match(`${codeDir}/users.json`).should.eql(true);
+    }
+
+    for (const dir of ['.', './', './/', '././']) {
+      hexo.config.code_dir = dir;
+      pattern.match('users.json').should.eql(true);
+      pattern.match(`${codeDir}/users.json`).should.eql(true);
+    }
+  });
+
+  it('pattern - preserve directory boundary', () => {
+    hexo.config.code_dir = 'downloads/code';
+    pattern.match('downloads/codex/users.json').should.eql(false);
+  });
+
   it('type: create - renderable', async () => {
     const body = '{{ 1 }}';
 

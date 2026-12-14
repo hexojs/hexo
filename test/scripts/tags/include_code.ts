@@ -310,3 +310,50 @@ describe('include_code_js with custom code_dir', () => {
     result.should.eql(expected);
   });
 });
+
+describe('include_code_js with normalized code_dir', () => {
+  const fixture = 'console.log(123);';
+  const cases = [
+    { codeDir: 'downloads/code/', sourcePath: 'downloads/code/test.js' },
+    { codeDir: './downloads/code', sourcePath: 'downloads/code/test.js' },
+    { codeDir: './downloads/code/', sourcePath: 'downloads/code/test.js' },
+    { codeDir: 'downloads//code', sourcePath: 'downloads/code/test.js' },
+    { codeDir: 'downloads/./code', sourcePath: 'downloads/code/test.js' },
+    { codeDir: 'downloads/code/.', sourcePath: 'downloads/code/test.js' },
+    { codeDir: 'downloads\\code', sourcePath: 'downloads/code/test.js' },
+    { codeDir: '.', sourcePath: 'test.js' },
+    { codeDir: './', sourcePath: 'test.js' },
+    { codeDir: './/', sourcePath: 'test.js' },
+    { codeDir: '././', sourcePath: 'test.js' }
+  ];
+
+  for (const [index, { codeDir, sourcePath }] of cases.entries()) {
+    it(`renders code with code_dir: ${codeDir}`, async () => {
+      const hexo = new Hexo(join(__dirname, `include_code_normalized_code_dir_test_${index}`));
+      require('../../../lib/plugins/highlight/')(hexo);
+      const includeCode = BluebirdPromise.method(tagIncludeCode(hexo)) as (arg1: string[]) => BluebirdPromise<string>;
+      const code = args => includeCode(args.split(' '));
+
+      try {
+        await writeFile(join(hexo.base_dir, 'package.json'), '{"hexo": {"version": "0.0.0"}}\n');
+        await writeFile(join(hexo.base_dir, '_config.yml'), `code_dir: ${JSON.stringify(codeDir)}\n`);
+        await writeFile(join(hexo.source_dir, sourcePath), fixture);
+        await hexo.init();
+        await hexo.load();
+
+        should.exist(hexo.model('Code').findOne({ slug: sourcePath }));
+        should.not.exist(hexo.model('Asset').findById(`source/${sourcePath}`));
+
+        const expected = highlight(fixture, {
+          lang: 'js',
+          caption: `<span>test.js</span><a href="/${sourcePath}">view raw</a>`
+        });
+
+        const result = await code('test.js');
+        result.should.eql(expected);
+      } finally {
+        await rmdir(hexo.base_dir);
+      }
+    });
+  }
+});

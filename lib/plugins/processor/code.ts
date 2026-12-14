@@ -1,15 +1,13 @@
 import { Pattern } from 'hexo-util';
 import { relative } from 'path';
-import { isExcludedFile } from './common';
+import { isCodeFile, isExcludedFile } from './common';
 import type Hexo from '../../hexo';
 import type { _File } from '../../box';
 
 export = (ctx: Hexo) => {
   return {
     pattern: new Pattern(path => {
-      let codeDir = ctx.config.code_dir;
-      if (!codeDir.endsWith('/')) codeDir += '/';
-      if (!path.startsWith(codeDir)) return false;
+      if (!isCodeFile(path, ctx.config.code_dir)) return false;
       if (isExcludedFile(path, ctx.config)) return false;
       return true;
     }),

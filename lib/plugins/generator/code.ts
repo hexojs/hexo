@@ -1,12 +1,12 @@
 import type Hexo from '../../hexo';
 import Promise from 'bluebird';
-import { exists } from 'hexo-fs';
+import { createReadStream, exists } from 'hexo-fs';
 import type { CodeSchema } from '../../types';
 import type Document from 'warehouse/dist/document';
 
 interface CodeData {
   modified: boolean;
-  data: string;
+  data: () => any;
 }
 
 function codeGenerator(this: Hexo): Promise<any[]> {
@@ -16,7 +16,7 @@ function codeGenerator(this: Hexo): Promise<any[]> {
     const { path } = code;
     const data: CodeData = {
       modified: code.modified,
-      data: code.content
+      data: () => createReadStream(code.source)
     };
 
     return { path, data };
