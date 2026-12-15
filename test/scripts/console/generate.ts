@@ -393,6 +393,7 @@ describe('generate - future posts', () => {
     try {
       hexo.config.future = false;
       hexo.config.new_post_name = ':title.html';
+      hexo.config.timezone = 'UTC';
 
       await BluebirdPromise.all([
         writeFile(join(hexo.theme_dir, 'layout', 'post.html'), '<%- page.content %>'),
@@ -420,6 +421,7 @@ describe('generate - future posts', () => {
       await hexo.init();
       hexo.config.future = false;
       hexo.config.new_post_name = ':title.html';
+      hexo.config.timezone = 'UTC';
 
       await generate();
       hexo.locals.invalidate();
