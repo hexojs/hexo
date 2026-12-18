@@ -20,7 +20,7 @@ function configConsole(this: Hexo, args: ConfigArgs): Promise<void> {
 
   if (!value) {
     value = getProperty(this.config, key);
-    if (value) console.log(value);
+    if (value !== undefined) console.log(value);
     return Promise.resolve();
   }
 
