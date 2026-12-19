@@ -64,6 +64,19 @@ describe('date', () => {
     ctx.config.timezone = '';
   });
 
+  it('formats a moment in the page locale and site timezone without changing it', () => {
+    const ctx = {
+      config: { ...hexo.config, timezone: 'America/Los_Angeles' },
+      page: { lang: 'fr' }
+    };
+    const date = moment.tz('2026-01-01 01:30', 'UTC').locale('en');
+
+    dateHelper.call(ctx, date, 'D MMMM YYYY HH:mm').should.eql('31 décembre 2025 17:30');
+    date.format('D MMMM YYYY HH:mm').should.eql('1 January 2026 01:30');
+    date.tz().should.eql('UTC');
+    date.locale().should.eql('en');
+  });
+
   it('date_xml', () => {
     const dateXML = date_xml;
 
