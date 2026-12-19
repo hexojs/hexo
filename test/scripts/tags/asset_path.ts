@@ -46,6 +46,18 @@ describe('asset_path', () => {
     assetPath('bar').should.eql('/foo/bar');
   });
 
+  it('uses the rendered extension for a nested asset', async () => {
+    const slug = 'files/资料.yml';
+    await PostAsset.insert({ _id: slug, slug, post: post._id });
+    assetPath(slug).should.eql('/foo/files/%E8%B5%84%E6%96%99.json');
+  });
+
+  it('keeps the original extension when rendering is skipped', async () => {
+    const slug = 'raw.yml';
+    await PostAsset.insert({ _id: slug, slug, post: post._id, renderable: false });
+    assetPath(slug).should.eql('/foo/raw.yml');
+  });
+
   it('should encode path', () => {
     assetPath('bár').should.eql('/foo/b%C3%A1r');
   });
