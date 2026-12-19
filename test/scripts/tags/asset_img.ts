@@ -46,6 +46,13 @@ describe('asset_img', () => {
     assetImg('bar').should.eql('<img src="/foo/bar" class="">');
   });
 
+  it('uses the image renderer output extension', async () => {
+    hexo.extend.renderer.register('vector', 'svg', data => data.text, true);
+    const slug = 'image.preview.vector';
+    await PostAsset.insert({ _id: slug, slug, post: post._id });
+    assetImg(slug).should.eql('<img src="/foo/image.preview.svg" class="">');
+  });
+
   it('should encode path', () => {
     assetImg('bár').should.eql('<img src="/foo/b%C3%A1r" class="">');
   });

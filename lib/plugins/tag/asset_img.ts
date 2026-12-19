@@ -1,5 +1,6 @@
 import img from './img';
 import { encodeURL } from 'hexo-util';
+import { getAssetOutput } from '../asset';
 import type Hexo from '../../hexo';
 
 /**
@@ -19,7 +20,7 @@ export = (ctx: Hexo) => {
       const asset = PostAsset.findOne({post: this._id, slug: args[i]});
       if (asset) {
         // img tag will call url_for so no need to call it here
-        args[i] = encodeURL(new URL(asset.path, ctx.config.url).pathname);
+        args[i] = encodeURL(new URL(getAssetOutput(ctx, asset).path, ctx.config.url).pathname);
         return img(ctx)(args);
       }
     }

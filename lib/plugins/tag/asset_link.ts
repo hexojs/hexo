@@ -1,4 +1,5 @@
 import { url_for, escapeHTML } from 'hexo-util';
+import { getAssetOutput } from '../asset';
 import type Hexo from '../../hexo';
 
 /**
@@ -28,7 +29,7 @@ export = (ctx: Hexo) => {
     const attrTitle = escapeHTML(title);
     if (escape === 'true') title = attrTitle;
 
-    const link = url_for.call(ctx, asset.path);
+    const link = url_for.call(ctx, getAssetOutput(ctx, asset).path);
 
     return `<a href="${link}" title="${attrTitle}">${title}</a>`;
   };
