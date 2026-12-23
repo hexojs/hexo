@@ -46,6 +46,33 @@ describe('config', () => {
     sinonAssert.calledWith(logStub, hexo.config.title);
   });
 
+  for (const [key, value] of [['post_asset_folder', false], ['filename_case', 0], ['subtitle', '']] as const) {
+    it(`read falsy config: ${key}`, async () => {
+      const logStub = stub(console, 'log');
+      const previous = (hexo.config as any)[key];
+      (hexo.config as any)[key] = value;
+      try {
+        await config({_: [key]});
+        sinonAssert.calledWith(logStub, value);
+      } finally {
+        (hexo.config as any)[key] = previous;
+        logStub.restore();
+      }
+    });
+  }
+
+  it('read missing config', async () => {
+    const logStub = stub(console, 'log');
+
+    try {
+      await config({_: ['missing_key']});
+    } finally {
+      logStub.restore();
+    }
+
+    sinonAssert.notCalled(logStub);
+  });
+
   it('read nested config', async () => {
     const logStub = stub(console, 'log');
 
