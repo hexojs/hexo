@@ -746,7 +746,17 @@ describe('open_graph', () => {
       is_post: isPost
     }, {language: 'foo-bar'});
 
-    result.should.have.string(meta({property: 'og:locale', content: undefined}));
+    result.should.not.have.string('og:locale');
+  });
+
+  it('og:locale - options.language (no default territory)', () => {
+    const result = openGraph.call({
+      page: {},
+      config: hexo.config,
+      is_post: isPost
+    }, {language: 'zh'});
+
+    result.should.not.have.string('og:locale');
   });
 
   it('og:locale - page.lang', () => {
