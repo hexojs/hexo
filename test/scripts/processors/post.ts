@@ -1,6 +1,7 @@
 
 import { join } from 'path';
-import { exists, mkdirs, readFile, rmdir, symlink, unlink, writeFile } from 'hexo-fs';
+import { symlink } from 'fs/promises';
+import { exists, mkdirs, readFile, rmdir, unlink, writeFile } from 'hexo-fs';
 import BluebirdPromise from 'bluebird';
 import defaultConfig from '../../../lib/hexo/default_config';
 import Hexo from '../../../lib/hexo';

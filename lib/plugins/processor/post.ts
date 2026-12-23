@@ -2,7 +2,7 @@ import { toDate, adjustDateForTimezone, isExcludedFile, isTmpFile, isHiddenFile,
 import Promise from 'bluebird';
 import { parse as yfm } from 'hexo-front-matter';
 import { readdir, realpath, stat as statFile } from 'fs/promises';
-import { extname, join } from 'path';
+import { extname, join, posix } from 'path';
 import { stat } from 'hexo-fs';
 import { slugize, Pattern, Permalink } from 'hexo-util';
 import { magenta } from 'picocolors';
@@ -236,7 +236,7 @@ function parseFilename(config: string, path: string) {
 
 // Unlike hexo-fs.listDir, include files in directory symlinks instead of
 // treating the symlink itself as a file (which would fail with EISDIR).
-async function listPostAssetFiles(dir: string, parent = '', ancestors = new Set<string>()): Promise<string[]> {
+async function listPostAssetFiles(dir: string, parent = '', ancestors = new Set<string>()): globalThis.Promise<string[]> {
   const realDir = await realpath(dir);
   if (ancestors.has(realDir)) return [];
 
