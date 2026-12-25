@@ -46,6 +46,12 @@ describe('asset_link', () => {
     assetLink('bar').should.eql('<a href="/foo/bar" title="bar">bar</a>');
   });
 
+  it('links to the rendered file and keeps the original label', async () => {
+    const slug = 'data.yml';
+    await PostAsset.insert({ _id: slug, slug, post: post._id });
+    assetLink(slug).should.eql('<a href="/foo/data.json" title="data.yml">data.yml</a>');
+  });
+
   it('should encode path', () => {
     assetLink('bár').should.eql('<a href="/foo/b%C3%A1r" title="bár">bár</a>');
   });

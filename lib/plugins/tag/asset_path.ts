@@ -1,4 +1,5 @@
 import { url_for } from 'hexo-util';
+import { getAssetOutput } from '../asset';
 import type Hexo from '../../hexo';
 
 /**
@@ -17,7 +18,7 @@ export = (ctx: Hexo) => {
     const asset = PostAsset.findOne({post: this._id, slug});
     if (!asset) return;
 
-    const path = url_for.call(ctx, asset.path);
+    const path = url_for.call(ctx, getAssetOutput(ctx, asset).path);
 
     return path;
   };

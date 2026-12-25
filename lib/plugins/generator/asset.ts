@@ -1,7 +1,7 @@
 import { exists, createReadStream } from 'hexo-fs';
 import Promise from 'bluebird';
-import { extname } from 'path';
 import { magenta } from 'picocolors';
+import { getAssetOutput } from '../asset';
 import type Hexo from '../../hexo';
 import type { AssetSchema, BaseGeneratorReturn } from '../../types';
 import type Document from 'warehouse/dist/document';
@@ -23,17 +23,12 @@ const process = (name: string, ctx: Hexo) => {
     if (!exist) return asset.remove();
   })).map((asset: Document<AssetSchema>) => {
     const { source } = asset;
-    let { path } = asset;
+    const { path, renderable } = getAssetOutput(ctx, asset);
     const data: AssetData = {
       modified: asset.modified
     };
 
-    if (asset.renderable && ctx.render.isRenderable(path)) {
-      // Replace extension name if the asset is renderable
-      const filename = path.substring(0, path.length - extname(path).length);
-
-      path = `${filename}.${ctx.render.getOutput(path)}`;
-
+    if (renderable) {
       data.data = () => ctx.render.render({
         path: source,
         toString: true
