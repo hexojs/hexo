@@ -16,7 +16,7 @@ export = (ctx: Hexo) => function multiConfigPath(base: string, configPaths?: str
   let paths: string[];
   // determine if comma or space separated
   if (configPaths.includes(',')) {
-    paths = configPaths.replace(' ', '').split(',');
+    paths = configPaths.split(',').map(path => path.trim());
   } else {
     // only one config
     let configPath = isAbsolute(configPaths) ? configPaths : resolve(base, configPaths);
