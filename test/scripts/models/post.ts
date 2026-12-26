@@ -237,6 +237,22 @@ describe('Post', () => {
     });
   });
 
+  it('tags - virtual - keep the order they were set in', async () => {
+    // 'order-c' already exists, so the Tag model holds it before the other two
+    await Tag.insert({name: 'order-c'});
+    const post = await Post.insert({
+      source: 'foo.md',
+      slug: 'foo'
+    });
+
+    await post.setTags(['order-a', 'order-b', 'order-c']);
+
+    Post.findById(post._id).tags.map(tag => tag.name).should.eql(['order-a', 'order-b', 'order-c']);
+
+    await Post.removeById(post._id);
+    await Tag.remove({name: {$in: ['order-a', 'order-b', 'order-c']}});
+  });
+
   it('setTags() - sync problem', () => Post.insert([
     {source: 'foo.md', slug: 'foo'},
     {source: 'bar.md', slug: 'bar'}
@@ -263,6 +279,22 @@ describe('Post', () => {
 
       post.tags.map(tag => tag.name).should.eql(['false', '0', 'normal']);
     }).finally(() => Post.removeById(id));
+  });
+
+  it('categories - virtual - keep the order they were set in', async () => {
+    // 'order-z' already exists, so the Category model holds it before the others
+    await Category.insert({name: 'order-z'});
+    const post = await Post.insert({
+      source: 'foo.md',
+      slug: 'foo'
+    });
+
+    await post.setCategories([['order-x', 'order-y'], 'order-z']);
+
+    Post.findById(post._id).categories.map(cat => cat.name).should.eql(['order-x', 'order-y', 'order-z']);
+
+    await Post.removeById(post._id);
+    await Category.remove({name: {$in: ['order-x', 'order-y', 'order-z']}});
   });
 
   it('setCategories() - old categories should be removed', () => {
