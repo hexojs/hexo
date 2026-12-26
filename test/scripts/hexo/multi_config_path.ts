@@ -212,6 +212,14 @@ describe('config flag handling', () => {
     hexo.log.reader[0].msg.should.eql('Config based on 2 files');
   });
 
+  it('spaces after every comma', () => {
+    const config: any = yml.load(readFileSync(mcp(base, 'test1.json, test1.yml, test2.yml')) as any);
+
+    hexo.log.reader[0].type.should.eql('info');
+    hexo.log.reader[0].msg.should.eql('Config based on 3 files');
+    config.author.should.eql('bar');
+  });
+
   it('2 YAML overwrite', () => {
     const configFile = mcp(base, 'test1.yml,test2.yml');
     let config: any = readFileSync(configFile);
