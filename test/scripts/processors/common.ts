@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { isTmpFile, isHiddenFile, toDate, adjustDateForTimezone, isMatch } from '../../../lib/plugins/processor/common';
+import { isTmpFile, isHiddenFile, toDate, adjustDateForTimezone, isMatch, normalizeCodeDir, isCodeFile } from '../../../lib/plugins/processor/common';
 import chai from 'chai';
 const should = chai.should();
 
@@ -43,6 +43,56 @@ describe('common', () => {
     const d = moment(new Date(Date.UTC(1972, 2, 29, 0, 0, 0)));
     const d_timezone_UTC = adjustDateForTimezone(d, 'UTC').getTime();
     (adjustDateForTimezone(d, 'Europe/Moscow').getTime() - d_timezone_UTC).should.eql(-3 * 3600 * 1000);
+  });
+
+  it('normalizeCodeDir()', () => {
+    for (const codeDir of [
+      'downloads/code',
+      'downloads/code/',
+      './downloads/code',
+      './downloads/code/',
+      '././downloads/code',
+      'downloads//code',
+      'downloads/./code',
+      'downloads/code/.',
+      'downloads\\code'
+    ]) {
+      normalizeCodeDir(codeDir).should.eql('downloads/code/');
+    }
+
+    for (const codeDir of ['.', './', './/', '././', './.', 'downloads/..']) {
+      normalizeCodeDir(codeDir).should.eql('');
+    }
+
+    should.not.exist(normalizeCodeDir(''));
+    should.not.exist(normalizeCodeDir('C:\\code'));
+    should.not.exist(normalizeCodeDir('C:/..'));
+    normalizeCodeDir('/').should.eql('/');
+    normalizeCodeDir('/downloads/code').should.eql('/downloads/code/');
+    normalizeCodeDir('..').should.eql('../');
+  });
+
+  it('isCodeFile()', () => {
+    for (const codeDir of ['.', './', './/', '././']) {
+      isCodeFile('example.js', codeDir).should.be.true;
+      isCodeFile('downloads/code/example.js', codeDir).should.be.true;
+    }
+
+    for (const codeDir of [
+      'downloads/code',
+      'downloads/code/',
+      './downloads/code',
+      'downloads//code',
+      'downloads\\code'
+    ]) {
+      isCodeFile('downloads/code/example.js', codeDir).should.be.true;
+      isCodeFile('downloads/codex/example.js', codeDir).should.be.false;
+    }
+
+    isCodeFile('downloads/code/example.js', '').should.be.false;
+    isCodeFile('downloads/code/example.js', '/downloads/code').should.be.false;
+    isCodeFile('downloads/code/example.js', '../downloads/code').should.be.false;
+    isCodeFile('downloads/code/example.js', 'C:\\code').should.be.false;
   });
 
   it('isMatch() - string', () => {

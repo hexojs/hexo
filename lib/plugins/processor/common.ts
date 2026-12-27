@@ -1,5 +1,6 @@
 import moment from 'moment-timezone';
 import micromatch from 'micromatch';
+import { posix } from 'path';
 
 const DURATION_MINUTE = 1000 * 60;
 
@@ -49,6 +50,21 @@ export function adjustDateForTimezone(date: Date | moment.Moment, timezone: stri
   const diff = (offset - target) * DURATION_MINUTE;
 
   return new Date(ms - diff);
+}
+
+export function normalizeCodeDir(codeDir: string) {
+  if (!codeDir) return null;
+  const path = codeDir.replace(/\\/g, '/');
+  if (/^[a-zA-Z]:/.test(path)) return null;
+  const normalized = posix.join(path, '.');
+  if (normalized === '.') return '';
+  return normalized.endsWith('/') ? normalized : `${normalized}/`;
+}
+
+export function isCodeFile(path: string, codeDir: string) {
+  const codeDirPrefix = normalizeCodeDir(codeDir);
+  if (codeDirPrefix === null) return false;
+  return codeDirPrefix === '' || path.startsWith(codeDirPrefix);
 }
 
 export {isMatch};
