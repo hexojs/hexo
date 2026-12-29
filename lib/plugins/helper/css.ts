@@ -2,6 +2,13 @@ import { htmlTag, url_for } from 'hexo-util';
 import moize from 'moize';
 import type { LocalsType } from '../../types';
 
+function addExtension(path: string) {
+  const suffixIndex = path.search(/[?#]/);
+  const base = suffixIndex === -1 ? path : path.slice(0, suffixIndex);
+  if (base.endsWith('.css')) return path;
+  return suffixIndex === -1 ? `${path}.css` : `${base}.css${path.slice(suffixIndex)}`;
+}
+
 let relative_link = true;
 function cssHelper(this: LocalsType, ...args: any[]) {
   let result = '\n';
@@ -10,10 +17,7 @@ function cssHelper(this: LocalsType, ...args: any[]) {
 
   args.flat(Infinity).forEach(item => {
     if (typeof item === 'string' || item instanceof String) {
-      let path = item;
-      if (!path.endsWith('.css')) {
-        path += '.css';
-      }
+      const path = addExtension(item as string);
       result += `<link rel="stylesheet" href="${url_for.call(this, path)}">\n`;
     } else {
       const newItem = {
@@ -21,8 +25,7 @@ function cssHelper(this: LocalsType, ...args: any[]) {
         ...item
       };
       // Custom attributes
-      newItem.href = url_for.call(this, newItem.href);
-      if (!newItem.href.endsWith('.css')) newItem.href += '.css';
+      newItem.href = addExtension(url_for.call(this, newItem.href));
       result += htmlTag('link', newItem) + '\n';
     }
   });

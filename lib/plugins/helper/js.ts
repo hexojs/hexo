@@ -2,6 +2,13 @@ import { htmlTag, url_for } from 'hexo-util';
 import moize from 'moize';
 import type { LocalsType } from '../../types';
 
+function addExtension(path: string) {
+  const suffixIndex = path.search(/[?#]/);
+  const base = suffixIndex === -1 ? path : path.slice(0, suffixIndex);
+  if (base.endsWith('.js')) return path;
+  return suffixIndex === -1 ? `${path}.js` : `${base}.js${path.slice(suffixIndex)}`;
+}
+
 let relative_link = true;
 function jsHelper(this: LocalsType, ...args: any[]) {
   let result = '\n';
@@ -10,16 +17,12 @@ function jsHelper(this: LocalsType, ...args: any[]) {
 
   args.flat(Infinity).forEach(item => {
     if (typeof item === 'string' || item instanceof String) {
-      let path = item;
-      if (!path.endsWith('.js')) {
-        path += '.js';
-      }
+      const path = addExtension(item as string);
       result += `<script src="${url_for.call(this, path)}"></script>\n`;
     } else {
       const newItem = { ...item };
       // Custom attributes
-      newItem.src = url_for.call(this, newItem.src);
-      if (!newItem.src.endsWith('.js')) newItem.src += '.js';
+      newItem.src = addExtension(url_for.call(this, newItem.src));
       result += htmlTag('script', newItem, '') + '\n';
     }
   });
