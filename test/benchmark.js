@@ -1,11 +1,10 @@
-'use strict';
-
 const { performance, PerformanceObserver } = require('perf_hooks');
 const { spawn } = require('child_process');
 const { spawn: spawnAsync } = require('hexo-util');
 const { rmdir, exists } = require('hexo-fs');
-const { join, resolve } = require('path');
-const log = require('hexo-log')();
+const { appendFileSync: appendFile } = require('fs');
+const { resolve } = require('path');
+const log = require('hexo-log').default();
 const { red } = require('picocolors');
 const hooks = [
   { regex: /Hexo version/, tag: 'hexo-begin' },
@@ -21,10 +20,10 @@ const isWin32 = require('os').platform() === 'win32';
 const npmScript = isWin32 ? 'npm.cmd' : 'npm';
 
 const testDir = resolve('.tmp-hexo-theme-unit-test');
-const zeroEksDir = process.env.TRAVIS_BUILD_DIR
-  ? join(process.env.TRAVIS_BUILD_DIR, '0x')
-  : resolve(testDir, '0x');
+const zeroEksDir = resolve(testDir, '0x');
 const hexoBin = resolve(testDir, 'node_modules/.bin/hexo');
+
+const isGitHubActions = process.env.GITHUB_ACTIONS;
 
 const zeroEks = require('0x');
 
@@ -41,6 +40,12 @@ if (!isProfiling && !isBenchmark) {
 
   if (isBenchmark) {
     log.info('Running benchmark');
+
+    if (isGitHubActions) {
+      log.info('Running in GitHub Actions.');
+      appendFile(process.env.GITHUB_STEP_SUMMARY, '# Benchmark Result\n');
+    }
+
     await cleanUp();
     await run_benchmark('Cold processing');
     await run_benchmark('Hot processing');
@@ -76,8 +81,14 @@ async function run_benchmark(name) {
 
       if (measureFinished) {
         obs.disconnect();
+
+        if (isGitHubActions) {
+          appendFile(process.env.GITHUB_STEP_SUMMARY, `\n## ${name}\n\n| Step | Cost time (s) |\n| --- | --- |\n${Object.keys(result).map(name => `| ${name} | ${result[name]['Cost time (s)']} |`).join('\n')}\n`);
+        }
+
         console.log(name);
         console.table(result);
+
         resolve(result);
       }
     });
@@ -153,13 +164,16 @@ async function init() {
     log.info('Setting up a dummy hexo site with 500 posts');
     await gitClone('https://github.com/hexojs/hexo-theme-unit-test.git', testDir);
     await gitClone('https://github.com/hexojs/hexo-theme-landscape', resolve(testDir, 'themes', 'landscape'));
-    await gitClone('https://github.com/SukkaLab/hexo-many-posts.git', resolve(testDir, 'source', '_posts', 'hexo-many-posts'));
+    await gitClone('https://github.com/hexojs/hexo-many-posts.git', resolve(testDir, 'source', '_posts', 'hexo-many-posts'));
   }
 
   log.info('Installing dependencies');
   // Always re-install dependencies
   if (await exists(resolve(testDir, 'node_modules'))) await rmdir(resolve(testDir, 'node_modules'));
   await spawnAsync(npmScript, ['install', '--silent'], { cwd: testDir });
+
+  log.info('Build hexo');
+  await spawnAsync(npmScript, ['run', 'build']);
 
   log.info('Replacing hexo');
   await rmdir(resolve(testDir, 'node_modules', 'hexo'));
