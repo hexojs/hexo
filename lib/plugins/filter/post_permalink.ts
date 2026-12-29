@@ -1,9 +1,9 @@
 import { createSha1Hash, Permalink, slugize } from 'hexo-util';
-import { basename } from 'path';
+import { basename, parse } from 'path';
 import type Hexo from '../../hexo';
 import type { PostSchema } from '../../types';
 
-let permalink: Permalink;
+let permalink: Permalink, rootPermalink: Permalink;
 
 function postPermalinkFilter(this: Hexo, data: PostSchema): string {
   const { config } = this;
@@ -22,7 +22,7 @@ function postPermalinkFilter(this: Hexo, data: PostSchema): string {
   const hash = slug && date
     ? createSha1Hash().update(slug + date.unix().toString()).digest('hex').slice(0, 12)
     : null;
-  const meta = {
+  const meta: Record<string, unknown> = {
     id: id || _id,
     title: slug,
     name: typeof slug === 'string' ? basename(slug) : '',
@@ -42,6 +42,12 @@ function postPermalinkFilter(this: Hexo, data: PostSchema): string {
 
   if (!permalink || permalink.rule !== config.permalink) {
     permalink = new Permalink(config.permalink, {});
+    rootPermalink = undefined;
+    if (permalink.params.includes('dirname')) {
+      // Omit the entire segment for root posts to avoid leading or doubled slashes.
+      const rule = permalink.rule.split('/').filter(segment => segment !== ':dirname').join('/');
+      rootPermalink = rule ? new Permalink(rule) : permalink;
+    }
   }
 
   const { categories } = data;
@@ -70,7 +76,13 @@ function postPermalinkFilter(this: Hexo, data: PostSchema): string {
     }
   }
 
-  const permalink_stringify = permalink.stringify(meta);
+  let pattern = permalink;
+  if (rootPermalink && !Object.prototype.hasOwnProperty.call(meta, 'dirname')) {
+    meta.dirname = typeof slug === 'string' ? parse(slug).dir : '';
+    if (!meta.dirname) pattern = rootPermalink;
+  }
+
+  const permalink_stringify = pattern.stringify(meta);
   if (post_asset_folder && !permalink_stringify.endsWith('/') && !permalink_stringify.endsWith('.html')) {
     return `${permalink_stringify}/`;
   }
