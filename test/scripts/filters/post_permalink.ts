@@ -70,6 +70,37 @@ describe('post_permalink', () => {
     Post.removeById(post._id);
   });
 
+  it('dirname preserves nested directories without the post name', async () => {
+    hexo.config.permalink = ':dirname/:hash/';
+
+    const post = await Post.insert({
+      source: '_posts/path/to/bar.md',
+      slug: 'path/to/bar'
+    });
+    postPermalink(post).should.match(/^path\/to\/[0-9a-f]{12}\/$/);
+    await Post.removeById(post._id);
+  });
+
+  it('dirname skips the directory segment for root posts', () => {
+    hexo.config.permalink = ':dirname/:name/';
+    postPermalink(post).should.eql('foo/');
+
+    hexo.config.permalink = 'posts/:dirname/:name/';
+    postPermalink(post).should.eql('posts/foo/');
+  });
+
+  it('dirname respects existing front-matter values', async () => {
+    hexo.config.permalink = ':dirname/:name/';
+
+    const post = await Post.insert({
+      source: '_posts/sub/bar.md',
+      slug: 'sub/bar',
+      dirname: 'custom'
+    });
+    postPermalink(post).should.eql('custom/bar/');
+    await Post.removeById(post._id);
+  });
+
   it('post_title', async () => {
     hexo.config.permalink = ':year/:month/:day/:post_title/';
 
