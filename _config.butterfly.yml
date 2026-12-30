@@ -1,11 +1,114 @@
-# Butterfly theme overrides
+# Keep presentation overrides here so Butterfly can be updated independently.
 menu:
   首页: / || fas fa-home
   归档: /archives/ || fas fa-archive
+  分类: /categories/ || fas fa-folder-open
+  标签: /tags/ || fas fa-tags
   友链: /link/ || fas fa-link
   关于: /about/ || fas fa-heart
+  写文章: https://app.pagescms.org/ || fas fa-pen-nib
+
+nav:
+  display_title: true
+  display_post_title: false
+
+favicon: /img/avatar.svg
+avatar:
+  img: /img/avatar.svg
+  effect: false
+
+# The custom homepage renders its own original fold; inner pages use paper tones.
+index_img: false
+default_top_img: /img/page-study.svg
+index_top_img_height: 700px
+subtitle:
+  enable: true
+  effect: false
+  source: false
+
+index_layout: 1
+index_post_content:
+  method: 2
+  length: 160
+
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+  default_cover:
+    - /img/page-study.svg
+
+error_img:
+  flink: /img/link.svg
+  post_page: /img/page-study.svg
+
+enter_transitions: false
+
+busuanzi:
+  site_uv: false
+  site_pv: false
+  page_pv: false
+
+journal:
+  headline_first: 日常之间，
+  headline_second: 自有
+  headline_accent: 旷野。
+  intro: 记录生活的切片，也收集思考的回响。
+  intro_detail: 写给此刻，也留给未来。
+
+post_meta:
+  page:
+    date_type: created
+    date_format: date
+    categories: true
+    tags: true
+    label: false
 
 aside:
+  position: left
+  mobile: false
   card_author:
+    description: 记录生活、学习与灵感。
     button:
+      text: 在 GitHub 找到我
       link: https://github.com/lvery
+  card_announcement:
+    enable: false
+  card_recent_post:
+    enable: false
+    limit: 4
+  card_tags:
+    orderby: name
+    order: 1
+  card_archives:
+    enable: false
+    format: YYYY 年 MM 月
+  card_webinfo:
+    enable: false
+
+font:
+  global_font_size: 16px
+  code_font_size: 14px
+  font_family: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'
+  code_font_family: 'ui-monospace, "Cascadia Code", Consolas, monospace'
+
+theme_color:
+  enable: true
+  main: "#16636A"
+  button_bg: "#263E3F"
+  button_hover: "#16636A"
+  text_hover: "#16636A"
+  link_color: "#16636A"
+  meta_color: "#626E6D"
+  hr_color: "#DCE2DD"
+  toc_color: "#16636A"
+
+footer:
+  owner:
+    since: 2026
+
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/journal.css">
+  bottom:
+    - <script src="/js/journal.js" defer></script>

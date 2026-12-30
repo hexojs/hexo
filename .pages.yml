@@ -1,4 +1,8 @@
 
+media:
+  input: source/uploads
+  output: /uploads
+
 content:
   - name: posts
     label: 博客文章
@@ -24,6 +28,9 @@ content:
       - name: updated
         label: 更新时间
         type: date
+      - name: cover
+        label: 文章封面
+        type: image
       - name: tags
         label: 标签
         type: string

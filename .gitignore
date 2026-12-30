@@ -8,3 +8,5 @@ coverage/
 .tmp*
 .vscode
 dist/
+public/
+db.json
