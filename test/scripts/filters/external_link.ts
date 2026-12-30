@@ -37,6 +37,18 @@ describe('External link', () => {
     hexo.config.external_link.enable = true;
   });
 
+  it('re-enabled after being disabled', () => {
+    const content = 'foo<a href="https://hexo.io/">Hexo</a>bar';
+
+    hexo.config.external_link.enable = false;
+    should.not.exist(externalLink(content));
+
+    hexo.config.external_link.enable = true;
+    externalLink(content).should.eql(
+      'foo<a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>bar'
+    );
+  });
+
   it('field is post', () => {
     const content = 'foo'
       + '<a href="https://hexo.io/">Hexo</a>'
