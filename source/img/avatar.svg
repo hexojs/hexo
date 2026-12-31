@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-  <rect width="160" height="160" rx="40" fill="#2b737d"/>
-  <path d="M57 41v78h51v-14H73V41Z" fill="#fff"/>
-  <path d="M100 41h13v38h-13z" fill="#e1b394"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#467c73"/><stop offset="1" stop-color="#103c3e"/></linearGradient>
+    <linearGradient id="wing" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#d0a059"/><stop offset="1" stop-color="#ffde98"/></linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="32" fill="url(#sky)"/>
+  <circle cx="60" cy="60" r="51" fill="none" stroke="#f4cb7e" stroke-opacity=".55"/>
+  <path d="M12 67 25 46l11 3 15 13-10-32 24 26 27-35-10 34 26-9-34 35-16 13-12-15-17-27Z" fill="#fff9e9"/>
+  <path d="M46 64 92 21 67 74Z" fill="url(#wing)"/>
+  <path d="M46 64 67 74 58 94Z" fill="#92b9a4"/>
+  <path d="m25 46 11 3-7 3Z" fill="#e06743"/>
 </svg>

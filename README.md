@@ -1,6 +1,6 @@
 # Lvery Hexo Blog
 
-基于 Hexo 7 / Butterfly 的个人博客，以 Markdown 管理文章。界面采用原创的「展开的纸页」视觉：纸白、墨黑、孔雀蓝，大字号排版与连续折页雕塑。
+基于 Hexo 7 / Butterfly 的个人博客，以 Markdown 管理文章。界面采用原创的「山野手记」视觉，包含晨夜山景、金线折纸鹤、湖面纸船封面和中文宋体标题。
 
 ## 本地运行
 
@@ -37,19 +37,20 @@
 | scripts/journal.js | 生成首页、真实文章列表、分类统计、共用字标与页脚 |
 | source/css/journal.css | 全站视觉、阅读排版、响应式与深色模式 |
 | source/js/journal.js | 指针景深、阅读进度、导航当前位置与手机菜单的焦点管理 |
-| source/img/fold.svg | 原创连续折页主视觉 |
-| tools/create-art.cjs | 无第三方依赖的 SVG 折页生成器，可用 node tools/create-art.cjs 重新生成 |
-| source/img/page-study.svg | 原创纸页默认封面 |
+| source/img/crane.svg、source/img/flight.svg | 原创折纸鹤与金线飞行轨迹 |
+| source/img/dawn.webp、source/img/night.webp | 原创晨景和夜景，随主题切换 |
+| source/img/letter.webp | 原创湖面纸船默认封面 |
+| source/fonts/journal.woff2、source/fonts/OFL.txt | 约 14 KB 的中文标题字体子集与开源许可 |
 | source/img/avatar.svg、source/img/link.svg | 本地头像与友链图标 |
 | source/categories/index.md、source/tags/index.md | 分类与标签汇总页 |
 | .pages.yml | Pages CMS 的文章字段与媒体目录配置 |
 
 首页主标题来自主题配置的 journal.headline_first、headline_second、headline_accent；介绍来自 journal.intro、intro_detail。站点名称、作者和 SEO 描述仍在 _config.yml 中管理。修改头像可替换 source/img/avatar.svg。
 
-首页通过实际文章、分类和标签生成内容，支持文章分页和无封面文章；未加入虚构文章或访问统计。首屏是非对称的文字与折页构图，手机端重新安排图片和字号。内页使用纸色标题区，正文为 16px、1.95 行高（手机端 1.9）。
+首页通过实际文章、分类和标签生成内容，支持文章分页和无封面文章。首屏用中文标题、纸鹤和山景构图，手机端重新安排画面。文章页延续晨夜山景，桌面正文为 17px、2 倍行高，手机正文为 16px、1.95 倍行高。
 
-动效采用柔和档：标题入场 500ms、主视觉入场 600ms，指针景深最多平移 7px / 5px、旋转 1°。触屏设备保持静态；系统设置减少动效时停用景深和平滑滚动。手机导航支持 Tab 循环、Esc 关闭与关闭后的焦点恢复。文章页顶部提供阅读进度。
+标题轻柔入场，纸鹤提供小幅指针景深。触屏设备保持静态，系统设置减少动效时停用景深和平滑滚动。手机导航支持关闭键、Tab 循环、Esc 关闭与关闭后的焦点恢复。文章页顶部提供阅读进度。
 
-深色模式沿用 Butterfly 的右下角「设置 → 深色模式」入口。界面素材全部来自本地 SVG，没有新增远程图片或字体请求。主题本身的图标、分享等第三方资源仍按原配置加载。
+右上角胶囊中的日夜按钮和 Butterfly 右下角的深色模式入口共用同一份主题偏好，刷新后保留。只有右侧导航胶囊悬浮，左侧站名随页面滚动。新增插画和字体全部保存在本地，主题本身的图标、分享等第三方资源仍按原配置加载。
 
 public/、db.json、node_modules/ 和本地检查截图不纳入版本控制。本地预览服务由 hexo-server 提供。

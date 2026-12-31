@@ -17,9 +17,9 @@ avatar:
   img: /img/avatar.svg
   effect: false
 
-# The custom homepage renders its own original fold; inner pages use paper tones.
+# A responsive panorama is painted by journal.css on every page.
 index_img: false
-default_top_img: /img/page-study.svg
+default_top_img: /img/dawn.webp
 index_top_img_height: 700px
 subtitle:
   enable: true
@@ -36,11 +36,11 @@ cover:
   aside_enable: true
   archives_enable: true
   default_cover:
-    - /img/page-study.svg
+    - /img/letter.webp
 
 error_img:
   flink: /img/link.svg
-  post_page: /img/page-study.svg
+  post_page: /img/letter.webp
 
 enter_transitions: false
 
@@ -53,10 +53,14 @@ journal:
   headline_first: 日常之间，
   headline_second: 自有
   headline_accent: 旷野。
-  intro: 记录生活的切片，也收集思考的回响。
-  intro_detail: 写给此刻，也留给未来。
+  intro: 我是 Lvery，
+  intro_detail: 在这里写生活、学习和偶然的灵感。
 
 post_meta:
+  post:
+    date_type: created
+    date_format: date
+    categories: true
   page:
     date_type: created
     date_format: date
@@ -65,7 +69,7 @@ post_meta:
     label: false
 
 aside:
-  position: left
+  position: right
   mobile: false
   card_author:
     description: 记录生活、学习与灵感。
@@ -94,14 +98,14 @@ font:
 
 theme_color:
   enable: true
-  main: "#16636A"
-  button_bg: "#263E3F"
-  button_hover: "#16636A"
-  text_hover: "#16636A"
-  link_color: "#16636A"
-  meta_color: "#626E6D"
-  hr_color: "#DCE2DD"
-  toc_color: "#16636A"
+  main: "#23635D"
+  button_bg: "#154C49"
+  button_hover: "#287567"
+  text_hover: "#23635D"
+  link_color: "#23635D"
+  meta_color: "#586963"
+  hr_color: "#DFE4DE"
+  toc_color: "#23635D"
 
 footer:
   owner:

@@ -17,6 +17,23 @@
       if (image.complete && !image.naturalWidth) fallback();
     });
 
+    // Use Butterfly's theme preference so either control persists across pages.
+    const theme = document.querySelector('.theme-switch');
+    const switcher = document.getElementById('darkmode');
+    if (theme && switcher) {
+      const root = document.documentElement;
+      const syncTheme = () => {
+        theme.title = root.dataset.theme === 'dark' ? '切换到晨景' : '切换到夜景';
+        theme.setAttribute('aria-label', theme.title);
+      };
+      const observer = new MutationObserver(syncTheme);
+      observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+      theme.addEventListener('click', () => switcher.click(), { signal });
+      syncTheme();
+      theme.hidden = false;
+    }
+
     // A small, local depth response; touch screens and reduced motion stay still.
     const art = document.querySelector('.hero-art');
     if (art && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
@@ -47,9 +64,10 @@
         frame = requestAnimationFrame(() => {
           const article = document.getElementById('article-container');
           if (!article) return;
-          const top = article.getBoundingClientRect().top + window.scrollY;
-          const distance = article.offsetHeight - window.innerHeight + 160;
-          const value = Math.max(0, Math.min(1, (window.scrollY - top + 100) / Math.max(distance, 1)));
+          const bottom = article.getBoundingClientRect().bottom + window.scrollY;
+          const lastScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const distance = Math.min(lastScroll, Math.max(bottom - window.innerHeight * .75, 180));
+          const value = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 1;
           progress.style.setProperty('--reading-progress', String(value));
         });
       };
@@ -104,16 +122,25 @@
     sidebar.setAttribute('aria-label', '站点导航');
     sidebar.setAttribute('role', 'navigation');
 
+    let close = sidebar.querySelector('.menu-close');
+    if (!close) {
+      close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'menu-close';
+      close.setAttribute('aria-label', '关闭导航菜单');
+      close.textContent = '×';
+      sidebar.prepend(close);
+    }
+    close.addEventListener('click', () => mask.click(), { signal });
+
     const syncMenu = () => {
       const open = sidebar.classList.contains('open');
       button.setAttribute('aria-expanded', String(open));
       button.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+      const returnFocus = !open && sidebar.contains(document.activeElement);
       sidebar.inert = !open;
-      if (open) {
-        sidebar.querySelector('a[href]')?.focus();
-      } else if (sidebar.contains(document.activeElement)) {
-        button.focus();
-      }
+      if (open) close.focus({ preventScroll: true });
+      if (returnFocus) button.focus({ preventScroll: true });
     };
 
     sidebarObserver?.disconnect();

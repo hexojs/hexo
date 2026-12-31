@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 302" fill="none" stroke-linejoin="round">
+  <title>山间的一只折纸鹤</title>
+  <defs>
+    <linearGradient id="jade" x1="0" x2=".45" y2="1">
+      <stop stop-color="#619f97"/><stop offset=".46" stop-color="#377873"/><stop offset="1" stop-color="#0d4046"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="1" y2=".55">
+      <stop stop-color="#eee1be"/><stop offset=".43" stop-color="#fffdf1"/><stop offset="1" stop-color="#beb9a2"/>
+    </linearGradient>
+    <linearGradient id="sun" x1=".68" y1=".18" x2=".25" y2="1">
+      <stop stop-color="#fffef4"/><stop offset=".56" stop-color="#fcf2d7"/><stop offset="1" stop-color="#d7c5a1"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" x2="1" y2=".65">
+      <stop stop-color="#fff4d1"/><stop offset=".48" stop-color="#c3c9b5"/><stop offset="1" stop-color="#4b7c77"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".5" y1="0" x2=".32" y2="1">
+      <stop stop-color="#97b3a3"/><stop offset=".62" stop-color="#417b77"/><stop offset="1" stop-color="#173e47"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".1" y1=".64" x2="1" y2=".27">
+      <stop stop-color="#bc8141"/><stop offset=".35" stop-color="#fff2b3"/><stop offset=".64" stop-color="#d5a353"/><stop offset="1" stop-color="#fbdb94"/>
+    </linearGradient>
+    <pattern id="waves" width="28" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+      <g stroke="#ecc280" stroke-width=".85">
+        <path id="arc" d="M0 14a14 14 0 0 1 28 0M3 14a11 11 0 0 1 22 0M6 14a8 8 0 0 1 16 0M10 14a4 4 0 0 1 8 0"/>
+      </g>
+    </pattern>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch" result="fibres"/>
+      <feColorMatrix in="fibres" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <g id="bird" stroke-width=".75">
+    <!-- The far wing and the valley of the back. -->
+    <path d="M133 24 281 152 256 235 171 210Z" fill="url(#jade)" stroke="#366969"/>
+    <path d="M133 24 234 217 171 210Z" fill="url(#fold)"/>
+    <path d="M133 24 183 217 171 210Z" fill="url(#sun)"/>
+    <path d="M145 46 266 151 230 206Z" fill="url(#waves)" opacity=".34"/>
+    <path d="M133 24 234 217M141 34 278 154" stroke="url(#gold)" stroke-width="1.8"/>
+    <path d="M137 32 245 200" stroke="#e5c38b"/>
+    <path d="M161 209 235 146 301 204 247 247Z" fill="url(#sun)" stroke="#d3bf96"/>
+    <path d="M235 146 236 224 286 203Z" fill="url(#shade)"/>
+    <!-- Slim, folded tail. -->
+    <path d="M253 210 514 119 304 246 257 255Z" fill="url(#sun)" stroke="#d7ad6a"/>
+    <path d="M276 228 514 119 304 246 267 260Z" fill="url(#jade)"/>
+    <path d="M514 119 318 228 300 252Z" fill="url(#shade)"/>
+    <path d="M514 119 276 228M468 142 304 232" stroke="url(#gold)" stroke-width="1.8"/>
+    <!-- Neck, crown and bill. -->
+    <path d="M9 178 66 108 110 119 80 137Z" fill="url(#jade)" stroke="#315356"/>
+    <path d="M9 178 66 108 79 115Z" fill="url(#gold)"/>
+    <path d="M66 108 110 119 257 228 192 245Z" fill="url(#edge)" stroke="#c49a60"/>
+    <path d="M66 108 213 210 192 245Z" fill="url(#shade)"/>
+    <path d="M66 108 196 235 192 245Z" fill="url(#jade)"/>
+    <path d="M66 108 100 132 110 119Z" fill="#ce573a"/>
+    <path d="m66 108 127 134m-93-110 103 73" stroke="url(#gold)" stroke-width="1.4"/>
+    <!-- Keel and near wing. -->
+    <path d="M173 198 242 210 340 189 317 247 256 290 192 245Z" fill="url(#jade)" stroke="#225857"/>
+    <path d="m173 198 83 92-64-45Z" fill="url(#sun)"/>
+    <path d="M193 222 256 290 283 231Z" fill="url(#shade)"/>
+    <path d="m256 290 63-55-2 12Z" fill="url(#gold)"/>
+    <path d="M173 198 256 290 319 235" stroke="url(#gold)" stroke-width="1.7"/>
+    <path d="M173 198 429 6 320 235 252 256Z" fill="url(#sun)" stroke="#dcaf6f"/>
+    <path d="M173 198 429 6 252 256Z" fill="url(#edge)"/>
+    <path d="M173 198 429 6 199 202Z" fill="#fffff6"/>
+    <path d="M199 202 429 6 252 256Z" fill="url(#sun)"/>
+    <path d="M429 6 320 235 252 256Z" fill="url(#fold)"/>
+    <path d="M429 6 320 235 291 244Z" fill="url(#jade)"/>
+    <path d="M411 40 318 231 292 239Z" fill="url(#waves)" opacity=".58"/>
+    <path d="M429 6 262 251 252 256Z" fill="url(#gold)"/>
+    <path d="M173 198 252 256 320 235 429 6 199 202M429 6 291 244" stroke="url(#gold)" stroke-width="1.7"/>
+    <path d="M403 47 269 244 313 232" stroke="#ffe5a2"/>
+    <path d="m195 202 57 54 6-9Z" fill="#b39362" opacity=".46"/>
+    <path d="m218 204 203-189-172 224Z" fill="#fffdf5" opacity=".24"/>
+  </g>
+  <use href="#bird" filter="url(#paper)" opacity=".15"/>
+</svg>
