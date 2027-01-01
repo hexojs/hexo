@@ -17,10 +17,10 @@ avatar:
   img: /img/avatar.svg
   effect: false
 
-# A responsive panorama is painted by journal.css on every page.
+# Presentation is controlled by journal.css; photographs are local assets.
 index_img: false
-default_top_img: /img/dawn.webp
-index_top_img_height: 700px
+default_top_img: false
+index_top_img_height: 600px
 subtitle:
   enable: true
   effect: false
@@ -36,13 +36,19 @@ cover:
   aside_enable: true
   archives_enable: true
   default_cover:
-    - /img/letter.webp
+    - /img/reading-corner.webp
 
 error_img:
   flink: /img/link.svg
-  post_page: /img/letter.webp
+  post_page: /img/reading-corner.webp
 
 enter_transitions: false
+
+# The supplied style is intentionally light, independent of previous preferences.
+darkmode:
+  enable: false
+  button: false
+  autoChangeMode: false
 
 busuanzi:
   site_uv: false
@@ -50,11 +56,11 @@ busuanzi:
   page_pv: false
 
 journal:
-  headline_first: 日常之间，
-  headline_second: 自有
-  headline_accent: 旷野。
-  intro: 我是 Lvery，
-  intro_detail: 在这里写生活、学习和偶然的灵感。
+  headline_first: 慢一点，
+  headline_second: 把日子
+  headline_accent: 写下来。
+  intro: 我是 Lvery，欢迎来到我的日常。
+  intro_detail: 记录生活与学习，也收藏微小的欢喜。
 
 post_meta:
   post:
@@ -93,19 +99,19 @@ aside:
 font:
   global_font_size: 16px
   code_font_size: 14px
-  font_family: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'
+  font_family: '"Pretendard", "Apple SD Gothic Neo", "PingFang SC", system-ui, sans-serif'
   code_font_family: 'ui-monospace, "Cascadia Code", Consolas, monospace'
 
 theme_color:
   enable: true
-  main: "#23635D"
-  button_bg: "#154C49"
-  button_hover: "#287567"
-  text_hover: "#23635D"
-  link_color: "#23635D"
-  meta_color: "#586963"
-  hr_color: "#DFE4DE"
-  toc_color: "#23635D"
+  main: "#3d4a5c"
+  button_bg: "#3d4a5c"
+  button_hover: "#49576a"
+  text_hover: "#3d4a5c"
+  link_color: "#3d4a5c"
+  meta_color: "#626d79"
+  hr_color: "#e8e7e7"
+  toc_color: "#3d4a5c"
 
 footer:
   owner:

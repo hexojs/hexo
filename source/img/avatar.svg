@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <defs>
-    <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#467c73"/><stop offset="1" stop-color="#103c3e"/></linearGradient>
-    <linearGradient id="wing" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#d0a059"/><stop offset="1" stop-color="#ffde98"/></linearGradient>
-  </defs>
-  <rect width="120" height="120" rx="32" fill="url(#sky)"/>
-  <circle cx="60" cy="60" r="51" fill="none" stroke="#f4cb7e" stroke-opacity=".55"/>
-  <path d="M12 67 25 46l11 3 15 13-10-32 24 26 27-35-10 34 26-9-34 35-16 13-12-15-17-27Z" fill="#fff9e9"/>
-  <path d="M46 64 92 21 67 74Z" fill="url(#wing)"/>
-  <path d="M46 64 67 74 58 94Z" fill="#92b9a4"/>
-  <path d="m25 46 11 3-7 3Z" fill="#e06743"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>Lvery</title><rect width="128" height="128" rx="40" fill="#f0e9e4"/><path d="M52 33v51q0 10 10 10h15" fill="none" stroke="#3d4a5c" stroke-width="4" stroke-linecap="round"/><circle cx="85" cy="92" r="4" fill="#bc8c8c"/></svg>

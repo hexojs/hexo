@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
-  <rect width="96" height="96" rx="22" fill="#e7eee4"/>
-  <circle cx="57" cy="34" r="19" fill="#edaf68"/>
-  <path d="M0 67 29 24 68 77 96 50V96H0Z" fill="#5b9589"/>
-  <path d="m17 42 12-18 17 23-16-9-6 6-2-5Z" fill="#fff9ee"/>
-  <path d="M0 61 31 73 71 44 96 64V96H0Z" fill="#215552"/>
-  <path d="m0 76 31 8 47-34" stroke="#efd394"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>友邻</title><rect width="128" height="128" rx="40" fill="#edf2ed"/><g fill="none" stroke="#3d4a5c" stroke-width="3" stroke-linecap="round"><path d="M53 74 77 50m-14-7 5-5a19 19 0 0 1 27 27l-9 9a19 19 0 0 1-26 1m5 10-5 5a19 19 0 0 1-27-27l9-9a19 19 0 0 1 26-1"/></g></svg>

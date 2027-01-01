@@ -17,39 +17,6 @@
       if (image.complete && !image.naturalWidth) fallback();
     });
 
-    // Use Butterfly's theme preference so either control persists across pages.
-    const theme = document.querySelector('.theme-switch');
-    const switcher = document.getElementById('darkmode');
-    if (theme && switcher) {
-      const root = document.documentElement;
-      const syncTheme = () => {
-        theme.title = root.dataset.theme === 'dark' ? '切换到晨景' : '切换到夜景';
-        theme.setAttribute('aria-label', theme.title);
-      };
-      const observer = new MutationObserver(syncTheme);
-      observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
-      theme.addEventListener('click', () => switcher.click(), { signal });
-      syncTheme();
-      theme.hidden = false;
-    }
-
-    // A small, local depth response; touch screens and reduced motion stay still.
-    const art = document.querySelector('.hero-art');
-    if (art && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-      art.addEventListener('pointermove', event => {
-        const rect = art.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - .5;
-        const y = (event.clientY - rect.top) / rect.height - .5;
-        art.style.setProperty('--art-x', (x * 14).toFixed(2) + 'px');
-        art.style.setProperty('--art-y', (y * 10).toFixed(2) + 'px');
-        art.style.setProperty('--art-rotate', (x * 2).toFixed(2) + 'deg');
-      }, { signal });
-      art.addEventListener('pointerleave', () => {
-        ['--art-x', '--art-y', '--art-rotate'].forEach(property => art.style.removeProperty(property));
-      }, { signal });
-    }
-
     let progress = document.querySelector('.reading-progress');
     if (document.getElementById('post')) {
       if (!progress) {
