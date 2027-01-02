@@ -37,6 +37,16 @@ describe('External link', () => {
     hexo.config.external_link.enable = true;
   });
 
+  it('re-enables after being disabled without module reload (#5829)', () => {
+    const content = 'foo<a href="https://hexo.io/">Hexo</a>bar';
+
+    hexo.config.external_link.enable = false;
+    should.not.exist(externalLink(content));
+
+    hexo.config.external_link.enable = true;
+    externalLink(content).should.eql('foo<a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>bar');
+  });
+
   it('field is post', () => {
     const content = 'foo'
       + '<a href="https://hexo.io/">Hexo</a>'
@@ -171,6 +181,19 @@ describe('External link - post', () => {
     externalLink(data);
     data.content.should.eql(content);
     hexo.config.external_link.enable = true;
+  });
+
+  it('re-enables after being disabled without module reload (#5829)', () => {
+    const content = 'foo<a href="https://hexo.io/">Hexo</a>bar';
+    const data = { content };
+
+    hexo.config.external_link.enable = false;
+    externalLink(data);
+    data.content.should.eql(content);
+
+    hexo.config.external_link.enable = true;
+    externalLink(data);
+    data.content.should.eql('foo<a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>bar');
   });
 
   it('field is site', () => {
